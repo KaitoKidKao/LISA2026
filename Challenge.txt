@@ -1,0 +1,53 @@
+In Task 2, your goal is to develop an automatic method to segment the hippocampus and/or basal ganglia from the 0.064T magnetic resonance images. We will provide 3 orthogonal images (Axial, Sagittal, Coronal) taken from the same patient and manual segmentations of the hippocampus (left and right). You maysubmit a segmentation file of the hippocampus and basal ganglia, each with two labels (left and right), for a total of 4 segmentations, which are automatically generated.
+
+---------------------------------
+2. Segmentation
+Automatic segmentation in ultra low-field MRI remains a major challenge, particularly in resource-limited settings where access to high-field MRI systems is restricted. Structural delineation is especially difficult in 0.064T MRI due to reduced spatial resolution, lower signal-to-noise ratio, and increased image artifacts. Nevertheless, ultra low-field MRI systems such as the Hyperfine Swoop Portable MRI System offer important advantages including portability, lower operational costs, and improved accessibility for pediatric and bedside imaging applications.
+
+To address these challenges, the LISA challenge introduces a segmentation task focused on early childhood brain MRI acquired using ultra low-field (0.064T) T2-weighted imaging. Participants are invited to develop deep learning methods for automatic multi-structure brain segmentation across several clinically relevant anatomical regions involved in memory, cognition, motor control, and neurodevelopment.
+
+The provided annotations include the following structures:
+
+1: "HippocampusL",
+2: "HippocampusR",
+3: "VentricleL",
+4: "VentricleR",
+5: "CaudateL",
+6: "CaudateR",
+7: "LentiformL",
+8: "LentiformR",
+9: "ThalamusL",
+10: "ThalamusR",
+11: "CorpusCallosum"
+
+These structures are critical for studying typical and abnormal pediatric brain development, and accurate segmentation may support downstream neurodevelopmental analysis and clinical research.
+
+--------------------------------------------------
+Task 2 Data Summary
+
+High field T2 data was acquired at Kawempe National Referral Hospital, Makerere University, Kampala, Uganda; CUBIC, University of Cape Town, South Africa and Warren Alpert Medical School at Brown University, Providence, RI, USA, and the Advanced Baby Imaging Lab, Rhode Island Hospital, Providence, RI, USA. All images were collected by MRI techs with experience imaging patients at the institutions listed above. High field scans are synchronized with matching low field Hyperfine scans of the same subjects. All subcortical segmentations were reviewed by an expert medical image evaluator. Participants in this task will have access to combined isometric hyperfine images (_ciso.nii.gz files) which have been 9-point linearly registered to their subjects' matching high field scans.
+
+_seg files contain structure masks which were segmented on the hidden subject- and age- matched high field volume data. These are the objective of the challenge, to obtain high field segmentations from the low field data. Please note, the high field volume data will never be released as per permissions agreements with the data sites.
+LFseg masks are seg mask segmentation files which have been further edited based on the structure intensities seen in the low field ciso volumes. These are not the objective of the challenge, but are given as additional resources should participants choose to leverage them.
+Data Preprocessing
+For Task 2, low field trios of orthogonal images with matching high field T2s were first processed via the ANTs multivariate template construction. The template is 4.5-8.5 year old T2 template from the McConnell Brain Imaging Centre’s NIH Pediatric Database and has been resampled to 1.5 mm isotropic using AFNI’s 3dresample. The subsequent CISO_file was then 9-pt linearly coregistered to its matching high field T2 (the same T2 which was used as the background anatomical image for the manual hippocampi segmentations) via FLIRT from the FSL toolbox
+
+More details on preprocessing can be found on the Github repository.
+https://github.com/LISAChallengeOfficial/2025PreprocessingTask 2 Data Summary
+
+-----------------------------------------
+3) Metrics
+The final ranking will be determined based on the average of the following metrics: 1-DSC, HD95, HD, RVE, and ASSD for Tasks 2.
+
+We will employ five metrics, Dice Similarity Coefficient (DSC), Hausdorff Distance (HD), Hausdorff Distance 95th Percentile (HD95), Average Symmetric Surface Distance (ASSD), and Relative Volume Error (RVE) on the segmentation predictions. All cases will be averaged for each score to determine the final performance ranking. Metrics were chosen from recommendations found in [1].
+
+Ranking Methods
+The ranking system described will be used to obtain a fair and complete comparison across all metrics between participants. We desire a ranking scheme that is empirical, objective, and provides both participants and organizers with a clear understanding of the 'best' challenge solution. Submissions that have missing results or cannot provide results because inference fails on a test case will be assigned the lowest possible score for the failed test case using metrics relevant to the task. For example, if a missing result or failed inference occurs in Task 2, the value for DSC would all be set to 0. We will take the mean across their respective metrics to obtain rankings. Standard deviations will also be calculated and given.
+
+Statistical Analyses
+Permutational analyses will be employed to evaluate uncertainties in rankings. Each team's QA performance will be assessed for all 6 artifact classes, considering each metric. Rankings for the measures will be combined by averaging, and statistical significance will be assessed exclusively for QA performance measures. This assessment will involve permuting the relative ranks for each QA measure, considering each artifact class for QA per subject in the testing data. This permutation testing would reflect differences in performance that exceeded those that might be expected by chance.
+
+Further analyses related to combining algorithms via ensembling, inter-algorithm variability, common problems/biases of the submitted methods, or ranking variability will be performed if applicable.
+
+References
+[1] Lena Maier-Hein, Annika Reinke, Michal Kozubek, Anne L. Martel, Tal Arbel, Matthias Eisenmann, Allan Hanbury, Pierre Jannin, Henning Müller, Sinan Onogur, Julio Saez-Rodriguez, Bram van Ginneken, Annette Kopp-Schneider, Bennett A. Landman, BIAS: Transparent reporting of biomedical image analysis challenges, Medical Image Analysis, Volume 66, 2020, 101796, ISSN 1361-8415, https://doi.org/10.1016/j.media.2020.101796.
