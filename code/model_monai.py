@@ -69,7 +69,7 @@ def build_monai_model(model_name="SegResNet", in_channels=1, out_channels=12, im
     return model
 
 
-def get_loss_function(loss_name="DiceCELoss", num_classes=12):
+def get_loss_function(loss_name="DiceCELoss", num_classes=12, device=None):
     """
     Get loss function combining Dice Loss and Cross-Entropy for multi-class segmentation.
     """
@@ -80,6 +80,8 @@ def get_loss_function(loss_name="DiceCELoss", num_classes=12):
     if loss_name == "diceceloss":
         # Class weights to emphasize smaller structures (Hippocampus: 1, 2; Caudate: 5, 6)
         class_weights = torch.tensor([0.5, 2.0, 2.0, 1.0, 1.0, 1.5, 1.5, 1.0, 1.0, 1.0, 1.0, 1.0])
+        if device is not None:
+            class_weights = class_weights.to(device)
         criterion = DiceCELoss(
             to_onehot_y=True,
             softmax=True,
